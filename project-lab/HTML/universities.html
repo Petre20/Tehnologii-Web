@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universități din România</title>
+    <link rel="stylesheet" href="../CSS/home_style.css">
+    <link rel="stylesheet" href="../CSS/universities_style.css">
+    <script src="../JS/universities_js.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Comunitatea de Tehnologii Web 2025</h1>
+            <nav aria-label="Navigare principală">
+                <a href="home.html">Acasă</a>
+                <a href="universities.html" aria-current="page">Universități</a>
+                <a href="chatbot.html">ChatBot</a>
+                <a href="login.html">Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <section class="universities-card" aria-labelledby="universities-title">
+            <h2 id="universities-title">Universități din România</h2>
+            <p>Descoperă universitățile și accesează site-urile lor oficiale.</p>
+            <div class="toolbar">
+                <div class="search-field">
+                    <label for="q">Filtru după nume (opțional)</label>
+                    <input type="search" id="q" placeholder="Caută după nume…" aria-controls="tbody">
+                </div>
+                <button type="button" id="export-csv" disabled>Export CSV</button>
+                <button type="button" id="reload">Reîncarcă lista</button>
+            </div>
+            <div id="status" class="status" role="status" aria-live="polite"></div>
+            <div class="table-wrapper" tabindex="0" role="region" aria-label="Lista universităților">
+                <table aria-busy="true" id="universities-table">
+                    <caption>Universități și site-uri oficiale</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Nume</th>
+                            <th scope="col">Țara</th>
+                            <th scope="col">Site</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody"></tbody>
+                </table>
+            </div>
+            <noscript>Activează JavaScript pentru a încărca și filtra universitățile.</noscript>
+        </section>
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Comunitatea de Tehnologii Web</p>
+            <p>Date furnizate de <a href="https://github.com/Hipo/university-domains-list-api" target="_blank" rel="noopener noreferrer">Hipo University Domains API</a>.</p>
+        </div>
+    </footer>
+</body>
+</html>
