@@ -37,6 +37,7 @@ header h1 {
 header nav {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 20px;
 }
 header nav a {
@@ -96,4 +97,8 @@ footer a {
 }
 footer a:hover {
     color: white;
+}
+header nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 5px;
 }

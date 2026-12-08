@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "module": "ES2020",
+    "moduleDetection": "legacy",
+    "lib": ["ES2017", "DOM"],
+    "rootDir": "TS",
+    "outDir": "JS",
+    "strict": true,
+    "noEmitOnError": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["TS/**/*.ts"]
+}
