@@ -38,6 +38,7 @@ class PortalTests(SimpleTestCase):
         'galerie': 'galerie',
         'technologies': 'technologies',
         'contact': 'contact',
+        'books': 'books',
     }
 
     def test_all_pages_render_their_templates(self):
@@ -94,6 +95,17 @@ class PortalTests(SimpleTestCase):
         self.assertEqual(len(images), 5)
         sources = {image['src'] for image in images}
         self.assertEqual(sources, {f'{settings.STATIC_URL}MEDIA/g{index}.jpeg' for index in range(1, 5)})
+
+    def test_books_is_reachable_from_the_shared_navigation_and_home(self):
+        url = reverse('books')
+        for page in ('home', 'galerie', 'universities', 'technologies', 'contact', 'books'):
+            with self.subTest(page=page):
+                self.assertContains(self.client.get(reverse(page)), f'href="{url}"')
+        response = self.client.get(url)
+        self.assertContains(response, f'href="{url}" aria-current="page"')
+        self.assertContains(response, f'src="{settings.STATIC_URL}JS/books.js"')
+        for element_id in ('searchForm', 'queryInput', 'searchBtn', 'status', 'results'):
+            self.assertContains(response, f'id="{element_id}"')
 
     def test_register_form_preserves_csrf_protection(self):
         client = Client(enforce_csrf_checks=True)

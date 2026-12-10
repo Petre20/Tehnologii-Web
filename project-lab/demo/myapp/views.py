@@ -35,3 +35,7 @@ def technologies(request):
 
 def contact(request):
     return render(request, 'html/contact.html')
+
+
+def books(request):
+    return render(request, 'html/books.html')
