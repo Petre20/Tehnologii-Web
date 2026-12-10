@@ -21,6 +21,7 @@ Deschide http://127.0.0.1:8000/. Pagina de încărcare te trimite la login în d
 - http://127.0.0.1:8000/chatbot/
 - http://127.0.0.1:8000/technologies/
 - http://127.0.0.1:8000/contact/
+- http://127.0.0.1:8000/books/
 
 La rulările următoare sunt suficiente:
 
@@ -84,3 +85,26 @@ npm test
 ```
 
 Testele Django verifică paginile, navigarea, resursele statice, redirecționarea ecranului de încărcare, configurarea galeriei și protecția CSRF a formularului. Testele JavaScript verifică redirecționarea loginului și folosirea URL-urilor generate de Django în galerie.
+
+## Laboratorul 9 — căutare de cărți
+
+Pagina `/books/` folosește [Open Library Search API](https://openlibrary.org/dev/docs/api/search), fără autentificare, prin HTTPS. Cererea GET de verificare a returnat HTTP 200 și `Access-Control-Allow-Origin: *` când a fost trimis antetul `Origin`.
+
+Surse: `TS/books.ts` (inclusiv API Card și interfețele), `demo/myapp/templates/html/books.html`, `demo/myapp/static/CSS/books_style.css`. `npm run build` compilează sursa în `demo/myapp/static/JS/books.js`, folosind configurația strictă existentă.
+
+Caută după titlu, autor sau subiect, de exemplu `Dracula` sau `Tolkien`. Pagina afișează maximum 10 cărți cu titlu, autori, anul primei publicări și link către Open Library. Datele externe sunt validate și afișate prin `createElement` și `textContent`.
+
+Helper-ul generic `getJSON<T>` verifică `response.ok`, anulează cererea după 5000 ms prin `AbortController` și curăță timerul indiferent de rezultat. Butonul este dezactivat în timpul cererii. Ultima căutare reușită este salvată în `localStorage` sub cheia `tw.books.lastQuery` și restaurată la revenire; nu se lansează automat o nouă cerere. Blocarea stocării de către browser nu împiedică afișarea rezultatelor.
+
+`npm test` include verificări cu răspunsuri simulate pentru succes, lipsa rezultatelor, HTTP 404, eroare de rețea, timeout, JSON invalid, persistență și inserarea sigură a textului. Testele Django verifică ruta, navigarea și resursele noii pagini.
+
+Pentru verificarea manuală în DevTools (nu a fost efectuată printr-un browser conectat):
+
+| Scenariu | Pași | Rezultat așteptat |
+| --- | --- | --- |
+| Succes | Caută `Dracula`; inspectează cererea în Network. | GET, HTTP 200, răspuns JSON și carduri cu rezultate. |
+| Persistență | După o căutare reușită, reîncarcă pagina. | Termenul reapare în formular. |
+| Fără internet | Network → Offline, apoi lansează o căutare. | „Încărcarea a eșuat…”, apoi butonul devine utilizabil. |
+| HTTP 404 | Modifică temporar `/search.json` într-un endpoint inexistent în `buildURL`, compilează și caută; apoi restaurează URL-ul și recompilează. | „Încărcarea a eșuat: HTTP 404”. |
+| Fără rezultate | Caută un termen foarte improbabil, de exemplu `zzzz-no-such-book-984731256`. | „Nu s-au găsit rezultate…”. |
+| Timeout | Configurează un profil Network cu latență peste 5000 ms și lansează o căutare. | Cerere anulată și mesajul despre limita de 5 secunde. |

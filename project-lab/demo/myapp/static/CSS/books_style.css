@@ -1,0 +1,146 @@
+body {
+    min-height: 100vh;
+    height: auto;
+}
+
+main.container {
+    padding: 20px 0;
+}
+
+.books-panel {
+    margin: 40px 0;
+    padding: 24px;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+}
+
+.books-panel h2 {
+    margin-bottom: 10px;
+    color: #283642;
+}
+
+.books-intro,
+.books-help {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#searchForm {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0 12px;
+}
+
+.books-search-field {
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.books-search-field label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+#queryInput {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: #fff;
+    color: #222;
+    font: inherit;
+}
+
+#searchBtn {
+    min-height: 44px;
+    min-width: 110px;
+    border: 0;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#searchBtn:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.books-help {
+    color: #555;
+}
+
+#status {
+    min-height: 24px;
+    margin: 20px 0;
+    color: #555;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#status[data-state="error"] {
+    color: #b42318;
+}
+
+#status[data-state="loaded"] {
+    color: #27623b;
+}
+
+#results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 20px;
+}
+
+.book-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-top: 4px solid #f0b84b;
+    border-radius: 8px;
+    background: #fafafa;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.book-card h3 {
+    color: #283642;
+    font-size: 18px;
+}
+
+.book-card p {
+    font-size: 14px;
+}
+
+.book-year {
+    color: #555;
+}
+
+.book-card a {
+    margin-top: auto;
+    color: #245b8a;
+    font-weight: bold;
+    text-underline-offset: 3px;
+}
+
+:focus-visible {
+    outline: 3px solid #3471b8;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .books-panel {
+        margin: 20px 0;
+        padding: 16px;
+    }
+
+    #searchBtn {
+        flex: 1;
+    }
+}

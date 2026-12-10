@@ -1,0 +1,32 @@
+{% extends "html/base.html" %}
+{% load static %}
+
+{% block title %}Caută cărți{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'CSS/books_style.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'JS/books.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+<section class="books-panel" aria-labelledby="books-title">
+    <h2 id="books-title">Caută cărți</h2>
+    <p class="books-intro">Descoperă titluri și autori în catalogul Open Library. Sunt afișate primele 10 rezultate ale căutării.</p>
+    <form id="searchForm" action="{% url 'books' %}" method="get" role="search">
+        <div class="books-search-field">
+            <label for="queryInput">Titlu, autor sau subiect</label>
+            <input id="queryInput" name="q" type="search" maxlength="200" placeholder="Ex.: Dracula, Tolkien, programare" aria-controls="results" aria-describedby="books-help">
+        </div>
+        <button id="searchBtn" type="submit" class="btn">Caută</button>
+    </form>
+    <p id="books-help" class="books-help">Ultima căutare este păstrată în acest browser, pentru următoarea vizită.</p>
+    <p id="status" role="status" aria-live="polite" data-state="idle">Introdu un termen și apasă «Caută».</p>
+    <div id="results" aria-label="Rezultatele căutării" aria-busy="false"></div>
+    <noscript>Activează JavaScript pentru a căuta cărți și a afișa rezultatele.</noscript>
+</section>
+{% endblock %}
+
+{% block footer_links %}Date furnizate de <a href="https://openlibrary.org/" target="_blank" rel="noopener noreferrer">Open Library</a>.{% endblock %}

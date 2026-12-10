@@ -12,4 +12,5 @@ urlpatterns = [
     path('galerie/', views.galerie, name='galerie'),
     path('technologies/', views.technologies, name='technologies'),
     path('contact/', views.contact, name='contact'),
+    path('books/', views.books, name='books'),
 ]
