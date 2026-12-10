@@ -1,0 +1,23 @@
+{% extends "html/base.html" %}
+
+{% block title %}Tehnologii web{% endblock %}
+
+{% block content %}
+<section class="columns" aria-label="Tehnologii folosite în proiect">
+    <article class="column">
+        <h2>HTML și CSS</h2>
+        <p>HTML structurează paginile, iar CSS definește culorile, spațierea și modul în care conținutul se adaptează ecranului.</p>
+        <a class="btn" href="{% url 'home' %}">Explorează paginile</a>
+    </article>
+    <article class="column">
+        <h2>JavaScript și TypeScript</h2>
+        <p>Interacțiunile din browser includ filtrarea universităților, exportul CSV, cursorul animat și galeria foto.</p>
+        <a class="btn" href="{% url 'galerie' %}">Vezi galeria</a>
+    </article>
+    <article class="column">
+        <h2>Python și Django</h2>
+        <p>Django conectează adresele site-ului cu paginile, generează HTML din template-uri și gestionează resursele statice.</p>
+        <a class="btn" href="{% url 'universities' %}">Vezi universitățile</a>
+    </article>
+</section>
+{% endblock %}

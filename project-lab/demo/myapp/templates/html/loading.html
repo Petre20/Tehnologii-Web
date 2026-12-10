@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading</title>
+    <meta http-equiv="refresh" content="2;url={% url 'login' %}">
+    <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/loading_style.css' %}">
+</head>
+<body class="loading-page">
+    <div class="loading-container">
+        <img src="{% static 'MEDIA/logo.png' %}" alt="Logo" class="logo">
+        <div class="loader"></div>
+    </div>
+</body>
+</html>

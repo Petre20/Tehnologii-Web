@@ -1,0 +1,23 @@
+{% extends "html/base.html" %}
+
+{% block title %}Contact și resurse{% endblock %}
+
+{% block content %}
+<section class="columns" aria-label="Contact și resurse universitare">
+    <article class="column">
+        <h2>Universitatea de Vest din Timișoara</h2>
+        <p>Consultă site-ul universității pentru informații și datele oficiale de contact.</p>
+        <a class="btn" href="https://www.uvt.ro/" target="_blank" rel="noopener noreferrer">Site-ul universității</a>
+    </article>
+    <article class="column">
+        <h2>Facultatea de Informatică</h2>
+        <p>Găsește anunțuri, informații pentru studenți și date de contact pe site-ul facultății.</p>
+        <a class="btn" href="https://info.uvt.ro/" target="_blank" rel="noopener noreferrer">Site-ul facultății</a>
+    </article>
+    <article class="column">
+        <h2>Ai nevoie de îndrumare?</h2>
+        <p>Discută cu ChatBot-ul despre ideea ta de proiect și organizarea echipei.</p>
+        <a class="btn" href="{% url 'chatbot' %}">Deschide ChatBot</a>
+    </article>
+</section>
+{% endblock %}

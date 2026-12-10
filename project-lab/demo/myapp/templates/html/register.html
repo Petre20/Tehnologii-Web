@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -6,16 +7,17 @@
           content="width=device-width, initial-scale=1.0">
     <title>Înregistrare</title>
     <link rel="stylesheet"
-          href="../CSS/register_style.css">
+          href="{% static 'CSS/register_style.css' %}">
 </head>
 <body>
     <main class="page">
         <section class="card">
             <h1>Înregistrează-te</h1>
             <form class="register-form"
-                  action="#"
+                  action="{% url 'register' %}"
                   method="post"
                   enctype="multipart/form-data">
+                {% csrf_token %}
                 <div class="row">
                     <label for="username">
                         Nume utilizator
@@ -184,7 +186,7 @@
                 </div>
                 <p class="login-link">
                     Ai deja cont?
-                    <a href="login.html">
+                    <a href="{% url 'login' %}">
                         Mergi la login
                     </a>
                 </p>

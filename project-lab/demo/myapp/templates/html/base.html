@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Comunitatea de Tehnologii Web{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'CSS/home_style.css' %}">
+    {% block extra_css %}{% endblock %}
+    {% block extra_js %}{% endblock %}
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Comunitatea de Tehnologii Web 2025</h1>
+            <nav aria-label="Navigare principală">
+                {% with current=request.resolver_match.url_name %}
+                <a href="{% url 'home' %}"{% if current == 'home' %} aria-current="page"{% endif %}>Acasă</a>
+                <a href="{% url 'technologies' %}"{% if current == 'technologies' %} aria-current="page"{% endif %}>Tehnologii</a>
+                <a href="{% url 'universities' %}"{% if current == 'universities' %} aria-current="page"{% endif %}>Universități</a>
+                <a href="{% url 'galerie' %}"{% if current == 'galerie' %} aria-current="page"{% endif %}>Galerie</a>
+                <a href="{% url 'chatbot' %}">ChatBot</a>
+                <a href="{% url 'contact' %}"{% if current == 'contact' %} aria-current="page"{% endif %}>Contact</a>
+                <a href="{% url 'login' %}">Logout</a>
+                {% endwith %}
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Comunitatea de Tehnologii Web</p>
+            <p>{% block footer_links %}<a href="https://www.uvt.ro/" target="_blank" rel="noopener noreferrer">Universitatea de Vest din Timișoara</a> | <a href="https://info.uvt.ro/" target="_blank" rel="noopener noreferrer">Facultatea de Informatică</a>{% endblock %}</p>
+        </div>
+    </footer>
+</body>
+</html>

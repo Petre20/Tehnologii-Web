@@ -1,19 +1,20 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Page</title>
-    <link rel="stylesheet" href="../CSS/style.css">
-    <link rel="stylesheet" href="../CSS/login_style.css">
+    <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/login_style.css' %}">
 </head>
 <body class="login-page">
     <div class="login-container">
         <div class="login-image">
-            <img src="../MEDIA/logo.png" alt="Imagine login">
+            <img src="{% static 'MEDIA/logo.png' %}" alt="Imagine login">
         </div>
         <div class="separator"></div>
-        <form class="login-form" id="loginForm">
+        <form class="login-form" id="loginForm" data-home-url="{% url 'home' %}">
             <h2>Login</h2>
             <input
                 type="email"
@@ -28,12 +29,12 @@
             </button>
             <p class="register-text">
                 Nu ai cont?
-                <a href="register.html">
+                <a href="{% url 'register' %}">
                     Înregistrează-te
                 </a>
             </p>
         </form>      
     </div>
-    <script src="../JS/login.js"></script>
+    <script src="{% static 'JS/login.js' %}"></script>
 </body>
 </html>

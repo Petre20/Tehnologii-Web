@@ -1,0 +1,61 @@
+{% extends "html/base.html" %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'JS/cursor.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+<section class="columns">
+            <div class="column">
+                <h2>
+                    Universități din România
+                </h2>
+                <p>
+                    Caută universități din România, accesează site-urile
+                    oficiale și exportă rezultatele în format CSV.
+                </p>
+                <a href="{% url 'universities' %}"
+                   class="btn">
+                    Vezi mai mult
+                </a>
+            </div>
+            <div class="column">
+                <h2>
+                    Tehnologii relevante
+                </h2>
+                <p>
+                    Descoperă cele mai importante tehnologii web
+                    și instrumentele folosite în dezvoltarea modernă.
+                </p>
+                <a href="{% url 'technologies' %}"
+                   class="btn">
+                    Vezi mai mult
+                </a>
+            </div>
+            <div class="column">
+                <h2>
+                    ChatBot
+                </h2>
+                <p>
+                    Interacționează cu ChatBot-ul nostru pentru
+                    informații și ajutor rapid.
+                </p>
+                <a href="{% url 'chatbot' %}"
+                   class="btn">
+                    Vezi mai mult
+                </a>
+            </div>
+            <div class="column">
+                <h2>Galerie foto</h2>
+                <p>Descoperă momente din lumea educației într-o galerie cu derulare automată.</p>
+                <a href="{% url 'galerie' %}" class="btn">Vezi galeria</a>
+            </div>
+        </section>
+{% endblock %}

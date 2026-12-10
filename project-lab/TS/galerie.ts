@@ -1,10 +1,9 @@
 (() => {
-    const images: string[] = [
-        "../MEDIA/g1.jpeg",
-        "../MEDIA/g2.jpeg",
-        "../MEDIA/g3.jpeg",
-        "../MEDIA/g4.jpeg"
-    ];
+    // URL-urile sunt generate în template cu {% static %}, nu relative la ruta paginii.
+    const images: string[] = Array.from(
+        document.querySelectorAll<HTMLImageElement>(".thumbnail img"),
+        image => image.src
+    );
     const descriptions = [
         { title: "Bucuria absolvirii", alt: "Absolvenți în robe care aruncă tocile în aer" },
         { title: "Învățăm împreună", alt: "Studenți care lucrează împreună la o masă, cu laptopuri și caiete" },
@@ -22,7 +21,8 @@
     const thumbnails = document.querySelectorAll<HTMLButtonElement>(".thumbnail");
 
     if (!(mainImage instanceof HTMLImageElement) || !carousel || !caption || !counter ||
-        !previousButton || !nextButton || !pauseButton || thumbnails.length !== images.length) {
+        !previousButton || !nextButton || !pauseButton ||
+        images.length !== descriptions.length || thumbnails.length !== images.length) {
         throw new Error("Lipsesc elementele necesare galeriei foto.");
     }
 
