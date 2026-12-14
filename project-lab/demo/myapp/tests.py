@@ -4,7 +4,7 @@ from urllib.parse import unquote
 from django.conf import settings
 from django.contrib.staticfiles import finders
 from django.contrib.staticfiles.views import serve
-from django.test import Client, RequestFactory, SimpleTestCase, override_settings
+from django.test import Client, RequestFactory, TestCase, override_settings
 from django.urls import resolve, reverse
 
 
@@ -27,7 +27,7 @@ class PageParser(HTMLParser):
             self.csrf_token = attributes['value']
 
 
-class PortalTests(SimpleTestCase):
+class PortalTests(TestCase):
     pages = {
         'loadingscreen': 'loading',
         'login': 'login',
@@ -39,6 +39,7 @@ class PortalTests(SimpleTestCase):
         'technologies': 'technologies',
         'contact': 'contact',
         'books': 'books',
+        'submit_review': 'submit_review',
     }
 
     def test_all_pages_render_their_templates(self):

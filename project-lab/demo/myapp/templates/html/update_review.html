@@ -1,0 +1,23 @@
+{% extends "html/base.html" %}
+{% load static %}
+
+{% block title %}Editează recenzia{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'CSS/reviews_style.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="review-panel" aria-labelledby="review-title">
+    <h2 id="review-title">Editează recenzia</h2>
+    <p class="review-intro">Modifică datele de mai jos, apoi salvează recenzia.</p>
+    <form method="post" action="{% url 'update_review' review.id %}" class="review-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="review-actions">
+            <button type="submit" class="btn">Salvează modificările</button>
+            <a class="btn btn-secondary" href="{% url 'home' %}#reviews">Anulează</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
