@@ -5,6 +5,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
+<link rel="stylesheet" href="{% static 'CSS/reviews_style.css' %}">
 {% endblock %}
 
 {% block extra_js %}
@@ -63,4 +64,42 @@
                 <a href="{% url 'books' %}" class="btn">Caută în bibliotecă</a>
             </div>
         </section>
+<section class="reviews-section" id="reviews" aria-labelledby="reviews-title">
+    {% if messages %}
+    <ul class="review-notices" role="status">
+        {% for message in messages %}
+        <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    <div class="reviews-heading">
+        <div>
+            <h2 id="reviews-title">Recenziile comunității</h2>
+            <p>Cele mai recente păreri despre comunitatea noastră.</p>
+        </div>
+        <div class="review-actions">
+            <a class="btn" href="{% url 'submit_review' %}">Lasă o recenzie</a>
+        </div>
+    </div>
+    <ul class="review-list">
+        {% for review in reviews %}
+        <li>
+            <article class="review-card">
+                <header class="review-meta">
+                    <h3>{{ review.email }}</h3>
+                    <time datetime="{{ review.date|date:'c' }}">{{ review.date|date:"d.m.Y H:i" }}</time>
+                </header>
+                <p class="review-rating">Notă: {{ review.rating }}/5</p>
+                <p class="review-comment">{{ review.comment|linebreaksbr }}</p>
+                <div class="review-actions">
+                    <a class="btn btn-secondary" href="{% url 'update_review' review.id %}">Editează</a>
+                    <a class="btn btn-danger" href="{% url 'delete_review' review.id %}">Șterge</a>
+                </div>
+            </article>
+        </li>
+        {% empty %}
+        <li class="reviews-empty">Nu există încă recenzii. Fii primul care își spune părerea!</li>
+        {% endfor %}
+    </ul>
+</section>
 {% endblock %}
